@@ -8,6 +8,11 @@ import joblib
 # Modeli yükle
 model = joblib.load('electricity_sarima_model.pkl')
 
+# Model indeksini düzelt
+model.model._index = pd.RangeIndex(start=0, stop=model.nobs)
+model.model._index_type = "integer"
+model.model._index_freq = None
+
 st.set_page_config(
     page_title="Electricity Consumption Prediction",
     page_icon="⚡",
@@ -43,10 +48,7 @@ if st.button("Predict Electricity Consumption"):
         freq="D"
     )
 
-    st.write("Model observations:", model.nobs)
-    st.write("Model index:", model.model._index)
-    st.write("Model index type:", type(model.model._index))
-    st.write("Model dates:", model.model.data.dates)
+    
     predictions = model.forecast(steps=days)
 
     result_df = pd.DataFrame({
