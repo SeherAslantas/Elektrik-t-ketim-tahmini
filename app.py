@@ -68,9 +68,9 @@ if st.button("Predict Electricity Consumption"):
 
     st.plotly_chart(fig, use_container_width=True)
 
-<<<<<<< HEAD
+
     st.success("Prediction completed successfully!")
-=======
+
     st.success("Prediction completed successfully!")
 
     st.subheader("Prediction Results")
@@ -93,4 +93,4 @@ if st.button("Predict Electricity Consumption"):
 
     st.success("Prediction completed successfully!")
 
->>>>>>> f0955bb75914518b1411c7aa59bce7c2a0fd37e7
+
