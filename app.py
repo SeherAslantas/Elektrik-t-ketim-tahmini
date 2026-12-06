@@ -30,9 +30,10 @@ days = st.slider(
 
 if st.button("Predict Electricity Consumption"):
 
-    forecast = model.get_forecast(steps=days)
-
-    predictions = forecast.predicted_mean
+    predictions = model.get_prediction(
+        start=model.nobs,
+        end=model.nobs + days - 1
+    ).predicted_mean
 
     last_date = pd.Timestamp("2010-11-26")
 
