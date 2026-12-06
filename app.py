@@ -6,8 +6,13 @@ import joblib
 
 # Modeli yükle
 model = joblib.load('electricity_sarima_model.pkl')
+last_date = joblib.load('last_date.pkl')
 
-st.set_page_config(page_title="Electricity Consumption Prediction", page_icon="⚡", layout="wide")
+st.set_page_config(
+    page_title="Electricity Consumption Prediction",
+    page_icon="⚡",
+    layout="wide"
+)
 
 st.title("⚡ Electricity Consumption Prediction")
 st.write("SARIMA modeli ile gelecekteki elektrik tüketimini tahmin edin.")
@@ -25,20 +30,16 @@ days = st.slider(
 
 if st.button("Predict Electricity Consumption"):
 
-    forecast = model.get_forecast(steps=days)
-    predictions = forecast.predicted_mean
+    predictions = model.forecast(steps=days)
 
-    # Tarihleri oluştur
     future_dates = pd.date_range(
-        start=pd.Timestamp("2010-11-27") + pd.Timedelta(days=1),
+        start=last_date + pd.Timedelta(days=1),
         periods=days,
-        freq="D"
+        freq='D'
     )
 
-    predictions.index = future_dates
-
     result_df = pd.DataFrame({
-        "Date": predictions.index,
+        "Date": future_dates,
         "Predicted Consumption": predictions.values
     })
 
