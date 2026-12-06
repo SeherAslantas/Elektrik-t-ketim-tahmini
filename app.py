@@ -35,10 +35,7 @@ days = st.slider(
 
 if st.button("Predict Electricity Consumption"):
 
-    predictions = model.get_prediction(
-        start=model.nobs,
-        end=model.nobs + days - 1
-    ).predicted_mean
+    predictions = model.forecast(steps=days)
 
     last_date = pd.Timestamp("2010-11-26")
 
@@ -48,13 +45,30 @@ if st.button("Predict Electricity Consumption"):
         freq="D"
     )
 
-    
-    predictions = model.forecast(steps=days)
-
     result_df = pd.DataFrame({
-        "Date": predictions.index,
+        "Date": future_dates,
         "Predicted Consumption": predictions.values
     })
+
+    st.subheader("Prediction Results")
+
+    st.metric(
+        "Average Predicted Consumption",
+        f"{result_df['Predicted Consumption'].mean():,.2f}"
+    )
+
+    st.dataframe(result_df, use_container_width=True)
+
+    fig = px.line(
+        result_df,
+        x="Date",
+        y="Predicted Consumption",
+        title="Future Electricity Consumption Forecast"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.success("Prediction completed successfully!")
 
     st.subheader("Prediction Results")
 
