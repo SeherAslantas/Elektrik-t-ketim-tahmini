@@ -43,7 +43,7 @@ if st.button("Predict Electricity Consumption"):
         freq="D"
     )
 
-    predictions.index = future_dates
+    predictions = model.forecast(steps=days)
 
     result_df = pd.DataFrame({
         "Date": predictions.index,
