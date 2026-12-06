@@ -33,11 +33,10 @@ days = st.slider(
 if st.button("Predict Electricity Consumption"):
 
     predictions = model.forecast(steps=days)
-<<<<<<< HEAD
-=======
+
 
     last_date = pd.Timestamp("2010-11-26")
->>>>>>> f0955bb75914518b1411c7aa59bce7c2a0fd37e7
+
 
     future_dates = pd.date_range(
         start=last_date + pd.Timedelta(days=1),
