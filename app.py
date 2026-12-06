@@ -1,4 +1,5 @@
 
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -7,7 +8,11 @@ import joblib
 # Modeli yükle
 model = joblib.load('electricity_sarima_model.pkl')
 
-st.set_page_config(page_title="Electricity Consumption Prediction", page_icon="⚡", layout="wide")
+st.set_page_config(
+    page_title="Electricity Consumption Prediction",
+    page_icon="⚡",
+    layout="wide"
+)
 
 st.title("⚡ Electricity Consumption Prediction")
 st.write("SARIMA modeli ile gelecekteki elektrik tüketimini tahmin edin.")
@@ -26,11 +31,13 @@ days = st.slider(
 if st.button("Predict Electricity Consumption"):
 
     forecast = model.get_forecast(steps=days)
+
     predictions = forecast.predicted_mean
 
-    # Tarihleri oluştur
+    last_date = pd.Timestamp("2010-11-26")
+
     future_dates = pd.date_range(
-        start=pd.Timestamp("2010-11-27") + pd.Timedelta(days=1),
+        start=last_date + pd.Timedelta(days=1),
         periods=days,
         freq="D"
     )
@@ -61,3 +68,4 @@ if st.button("Predict Electricity Consumption"):
     st.plotly_chart(fig, use_container_width=True)
 
     st.success("Prediction completed successfully!")
+
