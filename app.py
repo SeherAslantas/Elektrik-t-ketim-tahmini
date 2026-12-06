@@ -43,6 +43,10 @@ if st.button("Predict Electricity Consumption"):
         freq="D"
     )
 
+    st.write("Model observations:", model.nobs)
+    st.write("Model index:", model.model._index)
+    st.write("Model index type:", type(model.model._index))
+    st.write("Model dates:", model.model.data.dates)
     predictions = model.forecast(steps=days)
 
     result_df = pd.DataFrame({
